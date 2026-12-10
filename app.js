@@ -7,6 +7,13 @@ const input = document.getElementById("text");
 const list = document.getElementById("list");
 const count = document.getElementById("count");
 const summary = document.getElementById("summary");
+const completedCount = document.getElementById("completedCount");
+const activeCount = document.getElementById("activeCount");
+const totalCount = document.getElementById("totalCount");
+const progressValue = document.getElementById("progressValue");
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+const progressRing = document.getElementById("progressRing");
 const empty = document.getElementById("empty");
 const clearButton = document.getElementById("clear");
 
@@ -50,6 +57,10 @@ function render() {
     label.className = "task-text";
     label.textContent = task.text; // Safe: user input is never inserted with innerHTML.
 
+    const status = document.createElement("span");
+    status.className = "task-status";
+    status.textContent = task.done ? "Completed" : "Active";
+
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "delete-btn";
@@ -57,13 +68,22 @@ function render() {
     deleteButton.setAttribute("aria-label", `Delete ${task.text}`);
     deleteButton.dataset.action = "delete";
 
-    item.append(checkbox, label, deleteButton);
+    item.append(checkbox, label, status, deleteButton);
     list.append(item);
   });
 
-  const remaining = tasks.filter((task) => !task.done).length;
-  count.textContent = `${remaining} ${remaining === 1 ? "task" : "tasks"} left`;
+  const completed = tasks.filter((task) => task.done).length;
+  const remaining = tasks.length - completed;
+  const progress = tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
+  count.textContent = `${remaining} ${remaining === 1 ? "task" : "tasks"} remaining`;
   summary.textContent = `${tasks.length} total ${tasks.length === 1 ? "task" : "tasks"}`;
+  completedCount.textContent = completed;
+  activeCount.textContent = remaining;
+  totalCount.textContent = tasks.length;
+  progressValue.textContent = `${progress}%`;
+  progressText.textContent = `${completed} of ${tasks.length} tasks`;
+  progressBar.style.width = `${progress}%`;
+  progressRing.style.setProperty("--progress", `${progress}%`);
   empty.hidden = visibleTasks.length !== 0;
   list.hidden = visibleTasks.length === 0;
   clearButton.disabled = !tasks.some((task) => task.done);
