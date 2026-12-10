@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TaskFlow — To-Do List</title>
+  <title>Planora — To-Do List</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -11,7 +11,7 @@
   <main class="app">
     <header class="header">
       <div class="eyebrow">YOUR PERSONAL WORKSPACE</div>
-      <h1>Task<span>Flow.</span></h1>
+      <h1>Planora</h1>
       <p class="subtitle">A little progress each day adds up.</p>
     </header>
 
@@ -21,8 +21,15 @@
         <button type="submit" class="add-btn">Add task <span>＋</span></button>
       </form>
 
+      <section class="stats" aria-label="Task progress">
+        <article class="stat-card completed-card"><span class="stat-icon">✓</span><div><strong id="completedCount">0</strong><span>Completed</span></div></article>
+        <article class="stat-card active-card"><span class="stat-icon">▶</span><div><strong id="activeCount">0</strong><span>Active</span></div></article>
+        <article class="stat-card total-card"><span class="stat-icon">▤</span><div><strong id="totalCount">0</strong><span>Total tasks</span></div></article>
+        <article class="stat-card progress-card"><div class="progress-ring" id="progressRing"><strong id="progressValue">0%</strong></div><div class="progress-copy"><strong>Progress</strong><span id="progressText">0 of 0 tasks</span><div class="progress-track"><span id="progressBar"></span></div></div></article>
+      </section>
+
       <div class="toolbar">
-        <p id="count" class="count">0 tasks left</p>
+        <p id="count" class="count">0 tasks remaining</p>
         <div class="filters" role="group" aria-label="Filter tasks">
           <button type="button" class="filter active" data-filter="all">All</button>
           <button type="button" class="filter" data-filter="active">Active</button>
